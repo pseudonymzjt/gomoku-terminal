@@ -1,7 +1,7 @@
 // Runs the wasm engine off the UI thread so a 10 s search does not freeze the
 // page.  Protocol: the page posts {t:'new'|'move'|'think'|'undo', ...} and the
 // worker answers with a snapshot of the game after the action.
-importScripts('engine.js');
+
 
 let api = null;
 let ready = false;
@@ -82,13 +82,20 @@ function flush() {
   while (ready && queue.length) handle(queue.shift());
 }
 
-createGomoku({}).then((m) => {
-  api = build(m);
-  api.utf8 = m.UTF8ToString;
-  api.malloc = m._malloc;
-  api.free = m._free;
+async function boot() {
+  importScripts('engine.js');
+  const m = await createGomoku({});
+  m.cwrap('gw_set_threads', null, ['number'])(1);
+  return { m: m, threads: 1 };
+}
+
+boot().then((out) => {
+  api = build(out.m);
+  api.utf8 = out.m.UTF8ToString;
+  api.malloc = out.m._malloc;
+  api.free = out.m._free;
   ready = true;
-  self.postMessage({ t: 'ready' });
+  self.postMessage({ t: 'ready', threads: out.threads });
   flush();
 }).catch((err) => {
   self.postMessage({ t: 'error', message: String(err) });

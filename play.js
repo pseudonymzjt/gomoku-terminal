@@ -23,6 +23,7 @@
   let timeMs = TIME_MS;
   let history = [];
   let histPos = -1;
+  let lastSnap = null;
 
   function echo(text, cls) {
     const s = document.createElement('span');
@@ -44,6 +45,7 @@
   function render(snap) {
     if (!snap) return;
     thinking = false;
+    lastSnap = snap;
     stateEl.textContent = snap.state === 0
       ? 'playing · ' + (snap.count % 2 === 0 ? 'X' : 'O') + ' to move'
       : 'game over · ' + (STATE[snap.state] || snap.state);
@@ -58,6 +60,64 @@
   function showBoard(snap) {
     echo(snap.board, 'info');
     echo(snap.moves, 'dim');
+  }
+
+  function sgfText(snap) {
+    const tokens = snap.moves.replace(/^moves:\s*/, '').trim().split(/\s+/).filter(Boolean);
+    const body = tokens.map(function (t) {
+      const color = t[0].toUpperCase();
+      const col = t[1].toUpperCase().charCodeAt(0) - 65;
+      const row = 15 - parseInt(t.slice(2), 10);
+      return ';' + (color === 'X' ? 'B' : 'W') + '[' +
+        String.fromCharCode(97 + col) + String.fromCharCode(97 + row) + ']';
+    }).join('');
+    const res = snap.state === 1 ? 'B+' : snap.state === 2 ? 'W+' : snap.state === 3 ? '0' : '?';
+    const comment = snap.board.replace(/\]/g, ')');
+    return '(;GM[1]FF[4]CA[UTF-8]AP[gomoku-wasm]SZ[15]RU[Renju]PB[You]PW[engine L' +
+      snap.level + ' ' + snap.time + 'ms]RE[' + res + ']C[' + comment + ']' + body + ')';
+  }
+
+  function textRecord(snap) {
+    return [
+      'gomoku record',
+      'level ' + snap.level + ', ' + snap.time + ' ms/move, ' + snap.count + ' moves',
+      'result: ' + (STATE[snap.state] || snap.state),
+      '',
+      snap.board,
+      '',
+      snap.moves,
+    ].join('\n') + '\n';
+  }
+
+  function download(name, text, mime) {
+    const blob = new Blob([text], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+  }
+
+  function stamp() {
+    const d = new Date();
+    const p = function (n) { return String(n).padStart(2, '0'); };
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  function exportGame(format) {
+    if (!lastSnap || !lastSnap.count) { echo('nothing to export yet', 'warn'); return; }
+    if (format === 'txt') {
+      const name = 'gomoku-' + stamp() + '.txt';
+      download(name, textRecord(lastSnap), 'text/plain');
+      echo('exported ' + name, 'ok');
+    } else {
+      const name = 'gomoku-' + stamp() + '.sgf';
+      download(name, sgfText(lastSnap), 'application/x-go-sgf');
+      echo('exported ' + name + ' (SGF, Renju, includes the board as a comment)', 'ok');
+    }
   }
 
   function parseMove(text) {
@@ -77,6 +137,7 @@
       '  play white      engine opens as X',
       '  play both       two humans, no engine',
       '  undo            take back two moves',
+      '  save [sgf|txt]  download the game record (SGF by default)',
       '  board, moves    redraw the board or the move list',
       '  clear           wipe the screen (keeps the game)',
       '  help',
@@ -119,6 +180,7 @@
       return;
     }
     if (c === 'undo') { send({ t: 'undo' }); return; }
+    if (c === 'save' || c === 'export') { exportGame((args[0] || 'sgf').toLowerCase()); return; }
 
     const mv = parseMove(text);
     if (!mv) { echo('unknown command: ' + text + '  (try help)', 'warn'); return; }
@@ -173,6 +235,7 @@
       send({ t: 'new', level: level, ms: timeMs, side: 1 });
       return;
     }
+    if (m.t === 'warn') { echo(m.message, 'warn'); return; }
     if (m.t === 'error') { echo('engine failed to load: ' + m.message, 'err'); return; }
     if (m.t === 'state') {
       thinking = false;
