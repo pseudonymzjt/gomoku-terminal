@@ -61,11 +61,21 @@ function handle(msg) {
   switch (msg.t) {
     case 'new':
       api.newGame(msg.level || 10, msg.ms || 10000, msg.side == null ? 1 : msg.side);
+      if (aiToMove()) {
+        // If the human chose white, the engine is black and must open the game.
+        self.postMessage(Object.assign(snapshot(), { t: 'snapshot' }));
+        api.think();
+      }
       break;
     case 'move': {
       const rc = api.place(msg.row, msg.col);
       if (rc !== 0) break;
-      if (aiToMove()) api.think();
+      if (aiToMove()) {
+        // Persist the human move immediately; a long search should not make
+        // the exported history lag behind the board while the engine thinks.
+        self.postMessage(Object.assign(snapshot(), { t: 'snapshot' }));
+        api.think();
+      }
       break;
     }
     case 'think':

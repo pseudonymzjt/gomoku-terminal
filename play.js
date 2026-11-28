@@ -2,7 +2,7 @@
 // runs in a worker (see worker.js), so long searches do not freeze the page.
 //
 // Commands: h8 · new [level] [ms] · play black|white|both · undo · board ·
-//           moves · help · clear
+//           moves · history · save [sgf|txt|all] · help · clear
 (function () {
   const out = document.getElementById('out');
   const form = document.getElementById('form');
@@ -10,10 +10,13 @@
   const stateEl = document.getElementById('state');
   const metaEl = document.getElementById('meta');
   const screen = document.getElementById('screen');
+  const saveButton = document.getElementById('save');
 
   const LEVEL = 10;
   const TIME_MS = 10000;
   const STATE = ['ongoing', 'black wins', 'white wins', 'draw', 'forbidden'];
+  const STORAGE_KEY = 'gomoku.web.history.v1';
+  const MAX_GAMES = 100;
 
   let worker = null;
   let ready = false;
@@ -24,6 +27,72 @@
   let history = [];
   let histPos = -1;
   let lastSnap = null;
+  let savedGames = [];
+  let activeRecord = null;
+  let storageWarningShown = false;
+
+  function readStoredGames() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      savedGames = Array.isArray(saved.games) ? saved.games.slice(-MAX_GAMES) : [];
+      // A reload ends the live engine session. Preserve its last visible game
+      // as a record before the new worker starts a fresh board.
+      if (saved.current && saved.current.count > 0) savedGames.push(saved.current);
+      savedGames = savedGames.slice(-MAX_GAMES);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ games: savedGames, current: null }));
+    } catch (_) {
+      savedGames = [];
+    }
+  }
+
+  function persistHistory() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        games: savedGames.slice(-MAX_GAMES),
+        current: activeRecord,
+      }));
+    } catch (_) {
+      if (!storageWarningShown) {
+        storageWarningShown = true;
+        echo('browser storage is unavailable; records will last until this page is closed', 'warn');
+      }
+    }
+  }
+
+  function archiveCurrent() {
+    if (!activeRecord) return;
+    if (activeRecord.count) {
+      const prior = savedGames.findIndex(function (game) { return game.id === activeRecord.id; });
+      if (prior >= 0) savedGames.splice(prior, 1);
+      savedGames.push(activeRecord);
+      savedGames = savedGames.slice(-MAX_GAMES);
+    }
+    activeRecord = null;
+    persistHistory();
+  }
+
+  function updateRecord(snap) {
+    if (!activeRecord) {
+      activeRecord = {
+        id: Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+        date: new Date().toISOString(),
+      };
+    }
+    Object.assign(activeRecord, {
+      level: snap.level,
+      time: snap.time,
+      count: snap.count,
+      state: snap.state,
+      side: snap.side,
+      board: snap.board,
+      moves: snap.moves,
+    });
+    persistHistory();
+  }
+
+  function allGames() {
+    return savedGames.concat(activeRecord && activeRecord.count ? [activeRecord] : []);
+  }
 
   function echo(text, cls) {
     const s = document.createElement('span');
@@ -55,6 +124,8 @@
     mode = snap.side;
     level = snap.level;
     timeMs = snap.time;
+    updateRecord(snap);
+    saveButton.textContent = '导出历史 (' + allGames().length + ')';
   }
 
   function showBoard(snap) {
@@ -75,6 +146,26 @@
     const comment = snap.board.replace(/\]/g, ')');
     return '(;GM[1]FF[4]CA[UTF-8]AP[gomoku-wasm]SZ[15]RU[Renju]PB[You]PW[engine L' +
       snap.level + ' ' + snap.time + 'ms]RE[' + res + ']C[' + comment + ']' + body + ')';
+  }
+
+  function recordText(game, index) {
+    return [
+      'game ' + (index + 1) + ' · ' + game.date,
+      'level ' + game.level + ', ' + game.time + ' ms/move, ' + game.count + ' moves',
+      'result: ' + (STATE[game.state] || game.state),
+      '', game.board, '', game.moves,
+    ].join('\n');
+  }
+
+  function exportHistory(format) {
+    const games = allGames();
+    if (!games.length) { echo('no games to export yet', 'warn'); return; }
+    const name = 'gomoku-history-' + stamp() + (format === 'txt' ? '.txt' : '.sgf');
+    const content = format === 'txt'
+      ? games.map(recordText).join('\n\n' + '='.repeat(48) + '\n\n') + '\n'
+      : games.map(sgfText).join('\n');
+    download(name, content, format === 'txt' ? 'text/plain' : 'application/x-go-sgf');
+    echo('exported ' + games.length + ' game(s) to ' + name, 'ok');
   }
 
   function textRecord(snap) {
@@ -137,18 +228,26 @@
       '  play white      engine opens as X',
       '  play both       two humans, no engine',
       '  undo            take back two moves',
-      '  save [sgf|txt]  download the game record (SGF by default)',
-      '  board, moves    redraw the board or the move list',
+      '  save [sgf|txt]  download this game; SGF by default',
+      '  save all [sgf|txt]  download every saved game',
+      '  history         list games saved in this browser',
+      '  board, moves    print the current board and move list',
       '  clear           wipe the screen (keeps the game)',
       '  help',
       '',
-      'this build runs single-threaded: GitHub Pages cannot send the COOP/COEP',
-      'headers that SharedArrayBuffer (and therefore pthreads) needs.',
+      'threads: one search thread per game. The Web Worker keeps the page responsive;',
+      'it does not make a single search multithreaded. GitHub Pages cannot set the',
+      'COOP/COEP headers required by SharedArrayBuffer/pthreads. Multi-game parallel',
+      'play can use independent workers, but this page currently runs one game at a time.',
+      'history is kept in this browser (up to ' + MAX_GAMES + ' games) and can be exported.',
     ].join('\n'), 'dim');
   }
 
   function startGame(side) {
+    archiveCurrent();
     out.textContent = '';
+    thinking = side === 2;
+    if (thinking) stateEl.textContent = 'engine opening… (level ' + level + ', ' + timeMs + ' ms)';
     send({ t: 'new', level: level, ms: timeMs, side: side });
   }
 
@@ -161,7 +260,17 @@
     if (c === 'help' || c === '?') return help();
     if (c === 'clear') { out.textContent = ''; return; }
     if (c === 'board' || c === 'moves') {
-      echo('(the board is printed after every move)', 'dim');
+      send({ t: 'board' });
+      return;
+    }
+    if (c === 'history') {
+      const games = allGames();
+      if (!games.length) { echo('no saved games yet; finish a move, then start another game', 'dim'); return; }
+      echo('saved games: ' + games.length, 'info');
+      games.forEach(function (game, index) {
+        echo('  ' + (index + 1) + '. ' + game.date + ' · ' + game.count + ' moves · ' +
+          (STATE[game.state] || game.state) + ' · level ' + game.level, 'dim');
+      });
       return;
     }
     if (c === 'new') {
@@ -180,7 +289,14 @@
       return;
     }
     if (c === 'undo') { send({ t: 'undo' }); return; }
-    if (c === 'save' || c === 'export') { exportGame((args[0] || 'sgf').toLowerCase()); return; }
+    if (c === 'save' || c === 'export') {
+      if ((args[0] || '').toLowerCase() === 'all') {
+        exportHistory((args[1] || 'sgf').toLowerCase());
+      } else {
+        exportGame((args[0] || 'sgf').toLowerCase());
+      }
+      return;
+    }
 
     const mv = parseMove(text);
     if (!mv) { echo('unknown command: ' + text + '  (try help)', 'warn'); return; }
@@ -218,6 +334,18 @@
     try { run(text); } catch (err) { echo('error: ' + err.message, 'err'); }
   });
 
+  document.querySelectorAll('[data-command]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      input.value = button.dataset.command;
+      form.requestSubmit();
+      input.focus();
+    });
+  });
+  saveButton.addEventListener('click', function () { exportHistory('sgf'); });
+
+  readStoredGames();
+  saveButton.textContent = '导出历史 (' + savedGames.length + ')';
+
   // Worker
   try {
     worker = new Worker('worker.js');
@@ -237,6 +365,12 @@
     }
     if (m.t === 'warn') { echo(m.message, 'warn'); return; }
     if (m.t === 'error') { echo('engine failed to load: ' + m.message, 'err'); return; }
+    if (m.t === 'snapshot') {
+      lastSnap = m;
+      updateRecord(m);
+      saveButton.textContent = '导出历史 (' + allGames().length + ')';
+      return;
+    }
     if (m.t === 'state') {
       thinking = false;
       echo(m.message, m.state === 0 ? 'ok' : 'ok');

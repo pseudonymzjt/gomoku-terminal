@@ -11,35 +11,39 @@
   <header class="bar">
     <span class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></span>
     <span class="title">gomoku wasm — terminal play</span>
-    <button class="chip" id="save" type="button">export</button>
+    <button class="chip primary" id="save" type="button" title="导出本次打开网页期间保存的全部棋局">导出历史</button>
     <a class="chip" href="logs.html">logs</a>
   </header>
 
+  <nav class="quickbar" aria-label="常用命令">
+    <span class="quick-label">快捷命令</span>
+    <button class="quick" type="button" data-command="new">新对局</button>
+    <button class="quick" type="button" data-command="undo">悔棋</button>
+    <button class="quick" type="button" data-command="board">棋盘</button>
+    <button class="quick" type="button" data-command="history">历史</button>
+    <button class="quick" type="button" data-command="help">帮助</button>
+    <span class="quick-hint">输入坐标落子，例如 <kbd>h8</kbd>；按 ↑↓ 重用命令</span>
+  </nav>
+
   <main class="screen" id="screen">
-    <pre id="out"></pre>
+    <pre id="out" aria-live="polite" aria-relevant="additions"></pre>
   </main>
 
   <form class="inputline" id="form" autocomplete="off">
     <label for="line" class="prompt">&gt;</label>
     <input id="line" name="line" type="text" spellcheck="false"
-           placeholder="h8  ·  new  ·  play white  ·  undo  ·  help"
-           aria-label="command">
+           placeholder="输入坐标或命令：h8、new、play white、undo、help"
+           aria-label="输入落子坐标或命令">
+    <button class="submit" type="submit" aria-label="执行命令">↵</button>
   </form>
 
   <footer class="status">
-    <span id="state">loading engine…</span>
+    <span id="state" role="status">正在加载引擎…</span>
     <span class="spacer"></span>
-    <span id="meta"></span>
+    <span id="meta" aria-live="polite"></span>
   </footer>
 </div>
 
-<script>
-document.getElementById("save").addEventListener("click", function () {
-  const i = document.getElementById("line");
-  i.value = "save";
-  document.getElementById("form").requestSubmit();
-});
-</script>
 <script src="play.js"></script>
 </body>
 </html>
