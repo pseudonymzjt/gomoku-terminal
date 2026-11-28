@@ -3,31 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gomoku — terminal</title>
+<title>gomoku — play</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="crt">
   <header class="bar">
     <span class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></span>
-    <span class="title">zhoujintian@gomoku — review logs</span>
-    <button id="follow" class="chip on" title="自动跟随输出">follow</button>
+    <span class="title">gomoku wasm — terminal play</span>
+    <a class="chip" href="logs.html">logs</a>
   </header>
 
-  <nav id="tabs" class="tabs" aria-label="logs"></nav>
-
   <main class="screen" id="screen">
-    <pre id="out" aria-live="polite"></pre>
-    <div id="caret" class="caret" hidden></div>
+    <pre id="out"></pre>
   </main>
 
+  <form class="inputline" id="form" autocomplete="off">
+    <label for="line" class="prompt">&gt;</label>
+    <input id="line" name="line" type="text" spellcheck="false"
+           placeholder="h8  ·  new  ·  play white  ·  undo  ·  help"
+           aria-label="command">
+  </form>
+
   <footer class="status">
-    <span id="cmd" class="cmd">$</span>
+    <span id="state">loading engine…</span>
     <span class="spacer"></span>
     <span id="meta"></span>
-    <button id="replay" class="chip" title="重新播放">replay</button>
   </footer>
 </div>
-<script src="term.js"></script>
+
+<script src="play.js"></script>
 </body>
 </html>

@@ -133,6 +133,30 @@ pre {
 
 @keyframes blink { 50% { opacity: 0; } }
 
+.inputline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+  background: #0a0f15;
+}
+
+.inputline .prompt { color: var(--green); }
+
+.inputline input {
+  flex: 1;
+  appearance: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  caret-color: var(--green);
+}
+
+.inputline input::placeholder { color: #3d4b5c; }
+
 .status {
   display: flex;
   align-items: center;

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gomoku — logs</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="crt">
+  <header class="bar">
+    <span class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></span>
+    <span class="title">gomoku — review logs</span>
+    <a class="chip" href="index.html">play</a>
+    <button class="chip on" id="follow">follow</button>
+    <button class="chip" id="replay">replay</button>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+
+  <main class="screen" id="screen">
+    <pre id="out"></pre>
+    <span class="caret" id="caret" hidden></span>
+  </main>
+
+  <footer class="status">
+    <span class="cmd" id="cmd">$ cat</span>
+    <span class="spacer"></span>
+    <span id="meta"></span>
+  </footer>
+</div>
+
+<script src="term.js"></script>
+</body>
+</html>
