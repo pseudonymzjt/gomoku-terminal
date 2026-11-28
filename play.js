@@ -30,6 +30,7 @@
   let savedGames = [];
   let activeRecord = null;
   let storageWarningShown = false;
+  let openingThinkRequested = false;
 
   function readStoredGames() {
     try {
@@ -247,6 +248,7 @@
     archiveCurrent();
     out.textContent = '';
     thinking = side === 2;
+    openingThinkRequested = false;
     if (thinking) stateEl.textContent = 'engine opening… (level ' + level + ', ' + timeMs + ' ms)';
     send({ t: 'new', level: level, ms: timeMs, side: side });
   }
@@ -348,7 +350,7 @@
 
   // Worker
   try {
-    worker = new Worker('worker.js');
+    worker = new Worker('worker.js?v=2');
   } catch (err) {
     echo('cannot start the engine worker: ' + err.message, 'err');
     return;
@@ -372,10 +374,22 @@
       return;
     }
     if (m.t === 'state') {
+      if (m.state === 0 && m.side === 2 && m.count === 0 && !openingThinkRequested) {
+        // If a worker only initialized the board, explicitly request black's
+        // opening move before accepting input from the human playing white.
+        openingThinkRequested = true;
+        thinking = true;
+        stateEl.textContent = 'engine opening… (level ' + level + ', ' + timeMs + ' ms)';
+        send({ t: 'think' });
+        return;
+      }
       thinking = false;
       echo(m.message, m.state === 0 ? 'ok' : 'ok');
       showBoard(m);
       render(m);
+      if (m.state === 0 && m.side === 2 && m.count === 0 && openingThinkRequested) {
+        stateEl.textContent = 'engine did not move · type new to retry';
+      }
       if (m.state !== 0) echo('game over: ' + (STATE[m.state] || m.state), 'ok');
       input.focus();
     }
