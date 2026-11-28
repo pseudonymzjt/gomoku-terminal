@@ -1,0 +1,5 @@
+game 10: pairs=5 games=10 W=2 L=8 D=0 score=20.0% elo=-240.8 elo95=[n/a, +6.9] rho=n/a LLR=-0.65 [-2.94, 2.94]
+game 20: pairs=10 games=20 W=3 L=17 D=0 score=15.0% elo=-301.3 elo95=[-1407.6, -147.4] rho=-0.08 LLR=-2.04 [-2.94, 2.94]
+pairs=13 games=26 W=4 L=22 D=0 score=15.4% elo=-296.1 elo95=[-649.1, -160.3] rho=-0.11 LLR=-3.00 [-2.94, 2.94]
+pentanomial: LL=9(69%) LD=0(0%) WL(DD)=4(31%) WD=0(0%) WW=0(0%)
+SPRT decision: H0 (H0 accepted: no improvement)

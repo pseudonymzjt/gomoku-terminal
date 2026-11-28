@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gomoku — terminal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="crt">
+  <header class="bar">
+    <span class="lights"><i class="r"></i><i class="y"></i><i class="g"></i></span>
+    <span class="title">zhoujintian@gomoku — review logs</span>
+    <button id="follow" class="chip on" title="自动跟随输出">follow</button>
+  </header>
+
+  <nav id="tabs" class="tabs" aria-label="logs"></nav>
+
+  <main class="screen" id="screen">
+    <pre id="out" aria-live="polite"></pre>
+    <div id="caret" class="caret" hidden></div>
+  </main>
+
+  <footer class="status">
+    <span id="cmd" class="cmd">$</span>
+    <span class="spacer"></span>
+    <span id="meta"></span>
+    <button id="replay" class="chip" title="重新播放">replay</button>
+  </footer>
+</div>
+<script src="term.js"></script>
+</body>
+</html>

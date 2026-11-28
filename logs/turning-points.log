@@ -1,0 +1,88 @@
+=== game 2 BEFORE killer
+stm=white rc=0 depth=16 nodes=5960069 ms=19413 best=0,11 eval_black=-1065 eval_stm=1065 
+=== game 2 AFTER killer
+stm=black rc=0 depth=15 nodes=5974017 ms=19400 best=2,10 eval_black=-1065 eval_stm=-1065 
+--- threats after
+side (black):
+  five points: none
+  four moves: (8,4) (7,5) (2,9) (0,10) (2,10) (4,14)  [fours=6 doubles=0]
+opponent (white):
+  five points: none
+  four moves: (3,5) (3,6) (7,8) (7,9) (10,9) (9,10)  [fours=6 doubles=0]
+=== game 4 BEFORE killer
+stm=white rc=0 depth=12 nodes=2807176 ms=19401 best=4,4 eval_black=172 eval_stm=-172 
+=== game 4 AFTER killer
+stm=black rc=0 depth=11 nodes=2911745 ms=19400 best=5,4 eval_black=231 eval_stm=231 
+--- threats after
+side (black):
+  five points: none
+  four moves: none  [fours=0 doubles=0]
+opponent (white):
+  five points: none
+  four moves: none  [fours=0 doubles=0]
+=== game 6 BEFORE killer
+stm=white rc=0 depth=16 nodes=2961025 ms=19400 best=6,9 eval_black=90 eval_stm=-90 
+=== game 6 AFTER killer
+stm=black rc=0 depth=15 nodes=2842779 ms=19404 best=6,10 eval_black=276 eval_stm=276 
+--- threats after
+side (black):
+  five points: none
+  four moves: (5,3) (5,5) (7,9) (7,10)  [fours=4 doubles=0]
+opponent (white):
+  five points: (6,10)
+  four moves: none  [fours=0 doubles=0]
+=== game 8 BEFORE killer
+stm=white rc=0 depth=14 nodes=3134969 ms=19419 best=13,10 eval_black=78 eval_stm=-78 
+=== game 8 AFTER killer
+stm=black rc=0 depth=12 nodes=3670216 ms=19409 best=11,9 eval_black=276 eval_stm=276 
+--- threats after
+side (black):
+  five points: none
+  four moves: (6,5) (10,5) (7,6) (10,6) (13,6) (12,7) (7,10) (13,10) (6,11) (14,11)  [fours=10 doubles=0]
+opponent (white):
+  five points: none
+  four moves: none  [fours=0 doubles=0]
+=== game 10 BEFORE killer
+stm=white rc=0 depth=18 nodes=2379975 ms=19420 best=5,7 eval_black=218 eval_stm=-218 
+=== game 10 AFTER killer
+stm=black rc=0 depth=17 nodes=2839124 ms=19501 best=8,9 eval_black=218 eval_stm=218 
+--- threats after
+side (black):
+  five points: none
+  four moves: (9,3) (9,5)  [fours=2 doubles=0]
+opponent (white):
+  five points: none
+  four moves: (13,4) (12,5) (8,9) (7,10)  [fours=4 doubles=0]
+=== game 12 BEFORE killer
+stm=white rc=0 depth=15 nodes=2590977 ms=19400 best=6,10 eval_black=-74 eval_stm=74 
+=== game 12 AFTER killer
+stm=black rc=0 depth=14 nodes=3313668 ms=19481 best=5,10 eval_black=-30 eval_stm=-30 
+--- threats after
+side (black):
+  five points: none
+  four moves: (9,9) (10,9) (5,12) (6,13)  [fours=4 doubles=0]
+opponent (white):
+  five points: (5,10)
+  four moves: (2,4) (3,5) (0,6) (1,6) (9,10) (10,10) (7,11) (8,12)  [fours=8 doubles=0]
+=== game 14 BEFORE killer
+stm=white rc=0 depth=13 nodes=3071725 ms=19409 best=8,5 eval_black=167 eval_stm=-167 
+=== game 14 AFTER killer
+stm=black rc=0 depth=13 nodes=3071189 ms=19405 best=4,7 eval_black=756 eval_stm=756 
+--- threats after
+side (black):
+  five points: none
+  four moves: (4,9) (9,9) (3,10) (10,10)  [fours=4 doubles=0]
+opponent (white):
+  five points: none
+  four moves: (5,3) (5,4) (8,10) (9,11)  [fours=4 doubles=0]
+=== game 16 BEFORE killer
+stm=white rc=0 depth=14 nodes=2503946 ms=19401 best=10,8 eval_black=162 eval_stm=-162 
+=== game 16 AFTER killer
+stm=black rc=0 depth=12 nodes=2562194 ms=19403 best=4,11 eval_black=-75 eval_stm=-75 
+--- threats after
+side (black):
+  five points: none
+  four moves: none  [fours=0 doubles=0]
+opponent (white):
+  five points: none
+  four moves: none  [fours=0 doubles=0]

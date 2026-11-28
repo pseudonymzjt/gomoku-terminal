@@ -1,0 +1,27 @@
+[
+  {
+    "name": "sprt-gapped-four.log",
+    "label": "SPRT · gapped-four ordering (+58.9 Elo)",
+    "cmd": "$ python3 -u tools/sprt.py --black ./pbrain-gap --white ./pbrain-base --games 300 --time-ms 2000"
+  },
+  {
+    "name": "turning-points.log",
+    "label": "postmortem · turning points (16-game match)",
+    "cmd": "$ python3 build/review/turning_points.py"
+  },
+  {
+    "name": "postmortem-3s.log",
+    "label": "postmortem · 3 s re-search on the collapse",
+    "cmd": "$ python3 -u build/review/postmortem.py 3000 <game>"
+  },
+  {
+    "name": "sprt-nnue2.log",
+    "label": "SPRT · small NNUE rejected (H0)",
+    "cmd": "$ python3 -u tools/sprt.py --black ./pbrain-nnue2 --white ./pbrain-linear --games 100 --time-ms 2000"
+  },
+  {
+    "name": "mate-log.log",
+    "label": "debug · mate verification on game 10",
+    "cmd": "$ GK_MATE_LOG=1 ./probe_game_replay build/review/sprt/rapfi_10s_perf.log 10"
+  }
+]

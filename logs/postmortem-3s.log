@@ -1,0 +1,204 @@
+game 2: we play black, 68 plies, winner rapfi
+  ply  4 ours  6, 6 -> eval_black        212 depth  9 
+  ply  6 ours  5, 7 -> eval_black        385 depth 11 
+  ply  8 ours  4, 8 -> eval_black       1166 depth 10 
+  ply 10 ours  5, 8 -> eval_black       1092 depth 10 
+  ply 12 ours  5, 9 -> eval_black        324 depth  9 
+  ply 14 ours  4, 5 -> eval_black        774 depth 11 
+  ply 16 ours  4, 7 -> eval_black        955 depth 11 
+  ply 18 ours  2, 8 -> eval_black       1565 depth 11 
+  ply 20 ours  6,12 -> eval_black       1315 depth 12 
+  ply 22 ours  4,11 -> eval_black        560 depth 11 
+  ply 24 ours  6,10 -> eval_black        800 depth 11 
+  ply 26 ours  3,10 -> eval_black        360 depth 13 
+  ply 28 ours  5,12 -> eval_black       1462 depth 12 
+  ply 30 ours  7,12 -> eval_black       1115 depth 11 
+  ply 32 ours  4, 9 -> eval_black       1576 depth 12 
+  ply 34 ours  3,12 -> eval_black       1482 depth 12 
+  ply 36 ours  2,11 -> eval_black        988 depth 11 
+  ply 38 ours  1,10 -> eval_black        808 depth 11 
+  ply 40 ours  8,11 -> eval_black        973 depth 12 
+  ply 42 ours  3,11 -> eval_black        -87 depth 12 
+  ply 44 ours  3,13 -> eval_black       1698 depth 12 
+  ply 46 ours  2,12 -> eval_black        942 depth 11 
+  ply 48 ours  1,11 -> eval_black        192 depth 14 
+  ply 50 ours  2,10 -> eval_black      -1065 depth 14 
+  ply 52 ours  2,13 -> eval_black      -1065 depth 12 
+  ply 54 ours  7, 5 -> eval_black   -9999989 depth 11 LOST
+  -> blunder ply 54 (7,5); position before it: 54 plies
+     re-search  4000 ms: best=7,5 eval_black=-1065 depth=11 
+     re-search 30000 ms: best=7,5 eval_black=-1065 depth=11 
+
+game 4: we play black, 44 plies, winner rapfi
+  ply  4 ours  6, 7 -> eval_black        294 depth 11 
+  ply  6 ours  8, 7 -> eval_black        394 depth 11 
+  ply  8 ours  9, 7 -> eval_black        348 depth 11 
+  ply 10 ours  8, 6 -> eval_black       1074 depth 10 
+  ply 12 ours  8, 9 -> eval_black        366 depth 11 
+  ply 14 ours  6, 5 -> eval_black        416 depth 11 
+  ply 16 ours  6, 6 -> eval_black        404 depth 12 
+  ply 18 ours 10, 8 -> eval_black        128 depth 11 
+  ply 20 ours  5, 5 -> eval_black        426 depth 10 
+  ply 22 ours  7,10 -> eval_black        -52 depth  9 
+  ply 24 ours  3, 4 -> eval_black       -703 depth 11 
+  ply 26 ours  7, 4 -> eval_black       -326 depth 11 
+  ply 28 ours 10, 6 -> eval_black        -72 depth 12 
+  ply 30 ours 11, 6 -> eval_black       -900 depth 12 
+  ply 32 ours  7,11 -> eval_black       -917 depth 10 
+  ply 34 ours 12, 9 -> eval_black       -917 depth  8 
+  ply 36 ours 11,10 -> eval_black   -9999995 depth  5 LOST
+  -> blunder ply 36 (11,10); position before it: 36 plies
+     re-search  4000 ms: best=11,10 eval_black=-1367 depth=12 
+     re-search 30000 ms: best=11,10 eval_black=-738 depth=13 
+
+game 6: we play black, 38 plies, winner rapfi
+  ply  4 ours  7, 6 -> eval_black        904 depth 12 
+  ply  6 ours  6, 5 -> eval_black        919 depth 12 
+  ply  8 ours  5, 7 -> eval_black        757 depth 12 
+  ply 10 ours  5, 4 -> eval_black        604 depth 12 
+  ply 12 ours  5, 6 -> eval_black        497 depth 12 
+  ply 14 ours  7, 8 -> eval_black        750 depth 12 
+  ply 16 ours  6,10 -> eval_black        -72 depth 11 
+  ply 18 ours  7,10 -> eval_black        301 depth 12 
+  ply 20 ours  8,10 -> eval_black         86 depth 11 
+  ply 22 ours  9, 9 -> eval_black        388 depth 10 
+  ply 24 ours  5, 9 -> eval_black       -349 depth 11 
+  ply 26 ours  3,10 -> eval_black       -622 depth 11 
+  ply 28 ours  4, 6 -> eval_black        -79 depth 10 
+  ply 30 ours  5, 5 -> eval_black       -986 depth 13 
+  ply 32 ours  4,10 -> eval_black   -9999999 depth  1 LOST
+  -> blunder ply 32 (4,10); position before it: 32 plies
+     re-search  4000 ms: best=3,8 eval_black=333 depth=11 
+     re-search 30000 ms: best=3,8 eval_black=333 depth=11 
+
+game 8: we play black, 66 plies, winner rapfi
+  ply  4 ours  8, 6 -> eval_black        302 depth 11 
+  ply  6 ours  8, 7 -> eval_black        999 depth 12 
+  ply  8 ours  8, 8 -> eval_black        521 depth 11 
+  ply 10 ours  9, 8 -> eval_black        412 depth 11 
+  ply 12 ours 10, 9 -> eval_black       1210 depth 12 
+  ply 14 ours  8, 9 -> eval_black       1133 depth 14 
+  ply 16 ours  7, 9 -> eval_black       1133 depth 12 
+  ply 18 ours 10, 7 -> eval_black        516 depth 13 
+  ply 20 ours 10, 8 -> eval_black        800 depth 12 
+  ply 22 ours 11, 8 -> eval_black        851 depth 12 
+  ply 24 ours  9,10 -> eval_black        195 depth 11 
+  ply 26 ours 12, 9 -> eval_black         13 depth 11 
+  ply 28 ours 13, 9 -> eval_black         -3 depth 11 
+  ply 30 ours 11, 9 -> eval_black         -4 depth 13 
+  ply 32 ours  7, 5 -> eval_black       -270 depth 13 
+  ply 34 ours  3, 8 -> eval_black       -270 depth 11 
+  ply 36 ours 13,10 -> eval_black       -305 depth 14 
+  ply 38 ours 13, 6 -> eval_black       -420 depth 13 
+  ply 40 ours  5, 6 -> eval_black      -1453 depth 14 
+  ply 42 ours 13, 8 -> eval_black       -697 depth 12 
+  ply 44 ours  6,10 -> eval_black      -1760 depth 14 
+  ply 46 ours  2,10 -> eval_black      -2195 depth 14 
+  ply 48 ours  7, 6 -> eval_black      -3265 depth 14 
+  ply 50 ours 13,11 -> eval_black      -3265 depth 12 
+  ply 52 ours  5,11 -> eval_black      -3265 depth 10 
+  ply 54 ours 14,12 -> eval_black   -9999991 depth  9 LOST
+  -> blunder ply 54 (14,12); position before it: 54 plies
+     re-search  4000 ms: best=7,4 eval_black=-3265 depth=9 
+     re-search 30000 ms: best=7,10 eval_black=-9999990 depth=10 already lost
+
+game 10: we play black, 56 plies, winner rapfi
+  ply  4 ours  9, 7 -> eval_black        820 depth 10 
+  ply  6 ours  9, 6 -> eval_black        393 depth 11 
+  ply  8 ours  8, 7 -> eval_black       1099 depth 12 
+  ply 10 ours 10, 5 -> eval_black        382 depth 11 
+  ply 12 ours  9, 4 -> eval_black        506 depth 11 
+  ply 14 ours  7, 8 -> eval_black        622 depth 14 
+  ply 16 ours  6, 7 -> eval_black        591 depth 14 
+  ply 18 ours  8, 9 -> eval_black       -352 depth 13 
+  ply 20 ours  8,10 -> eval_black       -120 depth 14 
+  ply 22 ours 10,10 -> eval_black       -814 depth 13 
+  ply 24 ours  4, 6 -> eval_black       -225 depth 12 
+  ply 26 ours  9, 9 -> eval_black       -191 depth 12 
+  ply 28 ours 11, 7 -> eval_black        -52 depth 12 
+  ply 30 ours  5, 8 -> eval_black       -424 depth 12 
+  ply 32 ours  9, 5 -> eval_black      -1313 depth 13 
+  ply 34 ours  7, 5 -> eval_black      -1313 depth 11 
+  ply 36 ours 12, 8 -> eval_black      -1342 depth 11 
+  ply 38 ours 11, 9 -> eval_black       -891 depth 12 
+  ply 40 ours 10, 9 -> eval_black      -1878 depth 11 
+  ply 42 ours 10,11 -> eval_black      -1848 depth 10 
+  ply 44 ours 10,12 -> eval_black   -9999991 depth  9 LOST
+  -> blunder ply 44 (10,12); position before it: 44 plies
+     re-search  4000 ms: best=6,5 eval_black=-1768 depth=9 
+     re-search 30000 ms: best=10,12 eval_black=-9999990 depth=10 already lost
+
+game 12: we play black, 64 plies, winner rapfi
+  ply  4 ours  5, 8 -> eval_black        334 depth 11 
+  ply  6 ours  7, 5 -> eval_black        564 depth 10 
+  ply  8 ours  7, 6 -> eval_black       1074 depth 12 
+  ply 10 ours  8, 7 -> eval_black        836 depth 10 
+  ply 12 ours  4, 7 -> eval_black       1143 depth 10 
+  ply 14 ours  3, 8 -> eval_black       1039 depth 10 
+  ply 16 ours  2, 8 -> eval_black        747 depth 11 
+  ply 18 ours  2, 9 -> eval_black        773 depth 11 
+  ply 20 ours  3, 9 -> eval_black       1756 depth 10 
+  ply 22 ours  3, 7 -> eval_black       1471 depth 10 
+  ply 24 ours  3,10 -> eval_black        529 depth 14 
+  ply 26 ours  4,11 -> eval_black        413 depth 13 
+  ply 28 ours  2, 7 -> eval_black        557 depth 14 
+  ply 30 ours  5, 6 -> eval_black        474 depth 12 
+  ply 32 ours  1, 7 -> eval_black        222 depth 11 
+  ply 34 ours  6, 9 -> eval_black         20 depth 11 
+  ply 36 ours  7, 9 -> eval_black        377 depth 10 
+  ply 38 ours  8, 9 -> eval_black        502 depth 12 
+  ply 40 ours  2,12 -> eval_black        913 depth 10 
+  ply 42 ours  8,11 -> eval_black         92 depth 13 
+  ply 44 ours  8, 8 -> eval_black        291 depth 14 
+  ply 46 ours  9, 6 -> eval_black        291 depth 12 
+  ply 48 ours  5,10 -> eval_black       -952 depth 11 
+  ply 50 ours  8,12 -> eval_black        -84 depth 11 
+  ply 52 ours 10,10 -> eval_black       -928 depth 10 
+  ply 54 ours  3,12 -> eval_black   -9999993 depth  9 LOST
+  -> blunder ply 54 (3,12); position before it: 54 plies
+     re-search  4000 ms: best=3,12 eval_black=-928 depth=9 
+     re-search 30000 ms: best=3,12 eval_black=-9999992 depth=10 already lost
+
+game 14: we play black, 50 plies, winner rapfi
+  ply  4 ours  6, 6 -> eval_black        335 depth 11 
+  ply  6 ours  8, 8 -> eval_black        871 depth 12 
+  ply  8 ours  7, 6 -> eval_black        215 depth 13 
+  ply 10 ours  4, 6 -> eval_black        775 depth 12 
+  ply 12 ours  5, 8 -> eval_black        775 depth 10 
+  ply 14 ours  4, 7 -> eval_black         -6 depth 11 
+  ply 16 ours  6, 9 -> eval_black        239 depth 11 
+  ply 18 ours  4, 5 -> eval_black        284 depth 13 
+  ply 20 ours  5, 4 -> eval_black        260 depth 11 
+  ply 22 ours  8,10 -> eval_black        465 depth 10 
+  ply 24 ours  8, 6 -> eval_black        -10 depth 13 
+  ply 26 ours  9, 3 -> eval_black       -224 depth 13 
+  ply 28 ours  9, 6 -> eval_black         57 depth 14 
+  ply 30 ours  6, 5 -> eval_black   -9999999 depth  1 LOST
+  -> blunder ply 30 (6,5); position before it: 30 plies
+     re-search  4000 ms: best=3,6 eval_black=57 depth=13 
+     re-search 30000 ms: best=6,5 eval_black=-826 depth=16 
+
+game 16: we play black, 50 plies, winner rapfi
+  ply  4 ours  6, 8 -> eval_black        335 depth 11 
+  ply  6 ours  9, 7 -> eval_black        954 depth 12 
+  ply  8 ours  8, 6 -> eval_black        569 depth 11 
+  ply 10 ours  7, 5 -> eval_black        597 depth 11 
+  ply 12 ours  5, 8 -> eval_black       1364 depth 10 
+  ply 14 ours  6, 9 -> eval_black        689 depth  9 
+  ply 16 ours  4, 7 -> eval_black       1388 depth 10 
+  ply 18 ours  6, 5 -> eval_black        906 depth 10 
+  ply 20 ours  6,10 -> eval_black        931 depth 10 
+  ply 22 ours  6,11 -> eval_black        360 depth 11 
+  ply 24 ours 11, 9 -> eval_black        293 depth 12 
+  ply 26 ours  5,10 -> eval_black       -354 depth 11 
+  ply 28 ours  3, 5 -> eval_black        213 depth 10 
+  ply 30 ours  5, 5 -> eval_black        327 depth 14 
+  ply 32 ours  4,11 -> eval_black       -339 depth 13 
+  ply 34 ours  5, 4 -> eval_black       -359 depth 13 
+  ply 36 ours  6, 6 -> eval_black       -359 depth 11 
+  ply 38 ours  1, 6 -> eval_black       -386 depth 10 
+  ply 40 ours  4, 4 -> eval_black   -9999993 depth  9 LOST
+  -> blunder ply 40 (4,4); position before it: 40 plies
+     re-search  4000 ms: best=4,4 eval_black=-386 depth=9 
+     re-search 30000 ms: best=4,4 eval_black=-9999990 depth=10 already lost
+
