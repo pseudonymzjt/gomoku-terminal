@@ -1,8 +1,8 @@
 // Terminal-style gomoku front end. The engine is C compiled to WebAssembly and
 // runs in a worker (see worker.js), so long searches do not freeze the page.
 //
-// Commands: h8 · new [level] [ms] · play black|white|both · undo · board ·
-//           moves · history · save [sgf|txt|all] · help · clear
+// Commands: h8 · new [level] [ms] · level [1-10] · time [ms] ·
+//           play black|white|both · undo · board · moves · history · save · help
 (function () {
   const out = document.getElementById('out');
   const form = document.getElementById('form');
@@ -16,7 +16,10 @@
   const TIME_MS = 10000;
   const STATE = ['ongoing', 'black wins', 'white wins', 'draw', 'forbidden'];
   const STORAGE_KEY = 'gomoku.web.history.v1';
+  const SETTINGS_KEY = 'gomoku.web.settings.v1';
   const MAX_GAMES = 100;
+  const MIN_TIME_MS = 50;
+  const MAX_TIME_MS = 60000;
 
   let worker = null;
   let ready = false;
@@ -24,6 +27,8 @@
   let mode = 1;
   let level = LEVEL;
   let timeMs = TIME_MS;
+  let defaultLevel = LEVEL;
+  let defaultTimeMs = TIME_MS;
   let history = [];
   let histPos = -1;
   let lastSnap = null;
@@ -43,6 +48,33 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ games: savedGames, current: null }));
     } catch (_) {
       savedGames = [];
+    }
+  }
+
+  function readSettings() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+      if (Number.isInteger(saved.level) && saved.level >= 1 && saved.level <= 10) {
+        defaultLevel = saved.level;
+      }
+      if (Number.isInteger(saved.timeMs) && saved.timeMs >= MIN_TIME_MS && saved.timeMs <= MAX_TIME_MS) {
+        defaultTimeMs = saved.timeMs;
+      }
+    } catch (_) {
+      // Keep built-in defaults when browser storage is unavailable or invalid.
+    }
+    level = defaultLevel;
+    timeMs = defaultTimeMs;
+  }
+
+  function persistSettings() {
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify({ level: defaultLevel, timeMs: defaultTimeMs }));
+    } catch (_) {
+      if (!storageWarningShown) {
+        storageWarningShown = true;
+        echo('browser storage is unavailable; defaults will reset when this page is closed', 'warn');
+      }
     }
   }
 
@@ -224,7 +256,9 @@
     echo([
       'commands',
       '  h8              play column h, row 8 (columns a-o, rows 1-15 from the bottom)',
-      '  new [lvl] [ms]  new game; default level ' + LEVEL + ', ' + TIME_MS + ' ms/move',
+      '  new [lvl] [ms]  new game; omitted values use your saved defaults',
+      '  level [1-10]    show or change default level (saved in this browser)',
+      '  time [ms]       show or change default time, ' + MIN_TIME_MS + '-' + MAX_TIME_MS + ' ms/move',
       '  play black      you play X (first move); engine answers as O',
       '  play white      engine opens as X',
       '  play both       two humans, no engine',
@@ -253,6 +287,10 @@
     send({ t: 'new', level: level, ms: timeMs, side: side });
   }
 
+  function parseInteger(value) {
+    return /^\d+$/.test(value || '') ? Number(value) : NaN;
+  }
+
   function run(raw) {
     const text = raw.trim();
     if (!text) { send({ t: 'board' }); return; }
@@ -275,9 +313,46 @@
       });
       return;
     }
+    if (c === 'level') {
+      if (!args.length) {
+        echo('default level: ' + defaultLevel, 'info');
+        return;
+      }
+      const value = parseInteger(args[0]);
+      if (!Number.isInteger(value) || value < 1 || value > 10 || args.length > 1) {
+        echo('usage: level [1-10]', 'warn');
+        return;
+      }
+      defaultLevel = value;
+      persistSettings();
+      echo('default level set to ' + defaultLevel + '; it applies to new games', 'ok');
+      return;
+    }
+    if (c === 'time' || c === 'timelimit') {
+      if (!args.length) {
+        echo('default time: ' + defaultTimeMs + ' ms/move', 'info');
+        return;
+      }
+      const value = parseInteger(args[0]);
+      if (!Number.isInteger(value) || value < MIN_TIME_MS || value > MAX_TIME_MS || args.length > 1) {
+        echo('usage: time [' + MIN_TIME_MS + '-' + MAX_TIME_MS + ' ms]', 'warn');
+        return;
+      }
+      defaultTimeMs = value;
+      persistSettings();
+      echo('default time set to ' + defaultTimeMs + ' ms/move; it applies to new games', 'ok');
+      return;
+    }
     if (c === 'new') {
-      level = parseInt(args[0], 10) || LEVEL;
-      timeMs = parseInt(args[1], 10) || TIME_MS;
+      const nextLevel = args[0] == null ? defaultLevel : parseInteger(args[0]);
+      const nextTime = args[1] == null ? defaultTimeMs : parseInteger(args[1]);
+      if (args.length > 2 || !Number.isInteger(nextLevel) || nextLevel < 1 || nextLevel > 10 ||
+          !Number.isInteger(nextTime) || nextTime < MIN_TIME_MS || nextTime > MAX_TIME_MS) {
+        echo('usage: new [level 1-10] [time ' + MIN_TIME_MS + '-' + MAX_TIME_MS + ' ms]', 'warn');
+        return;
+      }
+      level = nextLevel;
+      timeMs = nextTime;
       startGame(mode);
       return;
     }
@@ -287,6 +362,8 @@
         : who === 'white' || who === 'o' ? 2
         : who === 'both' || who === 'hh' ? 0 : null;
       if (side === null) { echo('usage: play black|white|both', 'warn'); return; }
+      level = defaultLevel;
+      timeMs = defaultTimeMs;
       startGame(side);
       return;
     }
@@ -345,6 +422,7 @@
   });
   saveButton.addEventListener('click', function () { exportHistory('sgf'); });
 
+  readSettings();
   readStoredGames();
   saveButton.textContent = '导出历史 (' + savedGames.length + ')';
 
@@ -384,6 +462,8 @@
         return;
       }
       thinking = false;
+      const aiMoved = lastSnap && m.count > lastSnap.count && m.lastDepth > 0;
+      if (aiMoved) out.textContent = '';
       echo(m.message, m.state === 0 ? 'ok' : 'ok');
       showBoard(m);
       render(m);
